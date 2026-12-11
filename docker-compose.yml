@@ -1,0 +1,31 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8090:80"
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: tp1_vinylvault
+      DB_USER: root
+      DB_PASS: rootpassword
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - .:/var/www/html
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: tp1_vinylvault
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./tp1-crud/database.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootpassword"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
