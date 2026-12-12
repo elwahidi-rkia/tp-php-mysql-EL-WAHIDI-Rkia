@@ -1,10 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Utilitaires de session, en-têtes HTTP, XSS, CSRF, rate-limiting et audit pour TP 02 — Aegis Gate.
- */
-
 if (session_status() === PHP_SESSION_NONE) {
     session_start([
         'cookie_httponly' => true,
@@ -45,11 +41,6 @@ function verifyCsrfToken(?string $token): bool
     return hash_equals($_SESSION['aegis_csrf'], $token);
 }
 
-/**
- * Initialise ou retourne les compteurs de télémétrie en session.
- *
- * @return array{passed: int, blocked: int, refreshed: int, consecutive_fails: int}
- */
 function getSecurityStats(): array
 {
     if (!isset($_SESSION['aegis_stats'])) {
@@ -78,7 +69,7 @@ function registerCaptchaFailure(): int
     $_SESSION['aegis_stats']['blocked']++;
     $_SESSION['aegis_stats']['consecutive_fails']++;
 
-    // Après 5 échecs consécutifs, temporisation anti-bruteforce de 15 secondes
+    
     if ($_SESSION['aegis_stats']['consecutive_fails'] >= 5) {
         $_SESSION['aegis_lockout_until'] = time() + 15;
         $_SESSION['aegis_stats']['consecutive_fails'] = 0;

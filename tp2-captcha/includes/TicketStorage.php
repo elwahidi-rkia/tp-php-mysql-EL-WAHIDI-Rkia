@@ -1,11 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Pont de persistance optionnel vers MySQL pour TP 02 — Aegis Gate.
- * Si MySQL est actif, archive les soumissions validées dans `aegis_tickets` (base `tp1_vinylvault`).
- * Si MySQL est indisponible, TP 02 reste 100 % fonctionnel en mode session pure.
- */
 final class TicketStorage
 {
     public static function saveTicket(array $ticket): bool
@@ -30,9 +25,7 @@ final class TicketStorage
         ]);
     }
 
-    /**
-     * @return array{connected: bool, tickets: array<int, array<string, mixed>>}
-     */
+    
     public static function getRecentTickets(int $limit = 5): array
     {
         $pdo = self::tryConnect();

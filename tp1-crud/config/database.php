@@ -1,11 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Configuration et connexion PDO sécurisée pour TP 01 — NexusOps Assets.
- * Compatible XAMPP / Laragon / WAMP et Docker (variables d'environnement).
- */
-
 define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
 define('DB_PORT', getenv('DB_PORT') ?: '3306');
 define('DB_NAME', getenv('DB_NAME') ?: 'tp1_vinylvault');
@@ -13,9 +8,6 @@ define('DB_USER', getenv('DB_USER') ?: 'root');
 define('DB_PASS', getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '');
 define('DB_CHARSET', 'utf8mb4');
 
-/**
- * Retourne une instance PDO unique et initialise automatiquement la table `actifs_it` si absente.
- */
 function getPDO(): PDO
 {
     static $pdo = null;

@@ -1,10 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Contrôleur CRUD (INSERT, UPDATE, DELETE) + Export CSV & Pont Bouclier Aegis (TP 02).
- */
-
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/helpers.php';
 require_once __DIR__ . '/../src/AssetRepository.php';

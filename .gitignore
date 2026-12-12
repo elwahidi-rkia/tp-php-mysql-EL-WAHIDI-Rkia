@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+.env
+*.log
+tp6-upload/uploads/*
+!tp6-upload/uploads/.htaccess

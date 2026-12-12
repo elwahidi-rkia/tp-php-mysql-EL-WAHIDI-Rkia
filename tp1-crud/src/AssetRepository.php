@@ -1,9 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Couche Repository PDO pour TP 01 — NexusOps Assets (`actifs_it`).
- */
 final class AssetRepository
 {
     private const ALLOWED_SORTS = [
@@ -22,9 +19,7 @@ final class AssetRepository
     {
     }
 
-    /**
-     * @return array{total: int, valeur: float, active_count: int, maint_stock: int}
-     */
+    
     public function getStats(): array
     {
         $row = $this->pdo->query(
@@ -44,9 +39,7 @@ final class AssetRepository
         ];
     }
 
-    /**
-     * @return array{items: array<int, array<string, mixed>>, totalFiltered: int, totalPages: int, page: int}
-     */
+    
     public function search(
         string $query = '',
         string $categorie = '',
@@ -173,9 +166,7 @@ final class AssetRepository
         return $stmt->execute([':id' => $id]);
     }
 
-    /**
-     * @return array{0: string, 1: array<string, string>}
-     */
+    
     private function buildWhere(string $query, string $categorie, string $statut): array
     {
         $clauses = [];

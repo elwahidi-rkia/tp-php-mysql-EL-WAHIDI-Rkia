@@ -31,7 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Rafraîchissement du CAPTCHA TP 02 lorsque le Bouclier est activé
     const refreshShieldBtn = document.getElementById('refreshShieldCaptcha');
     const shieldImg = document.getElementById('shieldCaptchaImg');
     refreshShieldBtn?.addEventListener('click', async () => {
@@ -48,7 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Fiche Détaillée
     document.querySelectorAll('.js-detail-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
             const raw = btn.getAttribute('data-record');
@@ -73,7 +71,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Modale Édition pré-remplie
     document.querySelectorAll('.js-edit-btn').forEach((btn) => {
         btn.addEventListener('click', (event) => {
             event.preventDefault();
@@ -96,7 +93,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Modale Confirmation Suppression
     document.querySelectorAll('.js-delete-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
             const id   = btn.getAttribute('data-id') || '';

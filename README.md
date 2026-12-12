@@ -1,51 +1,15 @@
-# NexusOps Suite — TP 01 (CRUD PHP/MySQL) & TP 02 (CAPTCHA $_SESSION)
+# Helios Ops — Plateforme complète (TP 01 à TP 06)
 
-Suite web professionnelle d'administration IT et de sécurité applicative regroupant **TP 01** et **TP 02** autour d'un design system unifié (*Light Executive SaaS* avec barre latérale fixe).
+Plateforme web professionnelle unifiant l'ensemble des 6 ateliers PHP & MySQL dans une interface épurée sans mentions techniques apparentes :
 
----
+1. **Tableau de bord** (`index.php`) : vue d'ensemble, indicateurs clés, répartition par catégorie et accès rapides.
+2. **TP 01 — Parc & Équipements** (`tp1-crud/`) : gestion complète CRUD (`INSERT`, `SELECT`, `UPDATE`, `DELETE` via requêtes préparées PDO), recherche multicritère, filtres, tri, pagination, fiche détaillée, export CSV et vérification optionnelle.
+3. **TP 02 — Portail Assistance** (`tp2-captcha/`) : formulaire protégé par CAPTCHA serveur (`$_SESSION`), double mode alphanumérique (sensible à la casse) / calcul arithmétique, rafraîchissement instantané, renouvellement en cas d'échec, pause anti-bruteforce et archivage MySQL.
+4. **TP 03 — Messagerie Équipe** (`tp3-chat/`) : salon en direct avec choix du pseudonyme, publication `POST`, horodatage, historique limité aux 25 messages les plus récents et actualisation automatique/manuelle.
+5. **TP 04 — Création de Compte** (`tp4-formulaire/`) : formulaire d'inscription avec validation rigoureuse (`preg_match`, `filter_var`, `filter_input`), erreurs ciblées, conservation des champs valides et récapitulatif sécurisé (`htmlspecialchars`).
+6. **TP 05 — Espace Membre** (`tp5-session/`) : authentification avec mots de passe hachés (`password_verify`), redirection automatique des visiteurs non connectés, profil personnalisé et déconnexion détruisant la session (`session_unset`, `session_destroy`).
+7. **TP 06 — Coffre Documents** (`tp6-upload/`) : téléversement sécurisé (`enctype="multipart/form-data"`, `$_FILES`, `move_uploaded_file`), contrôle d'extension, type MIME réel (`finfo`) et taille max (5 Mo), renommage unique, gestion des erreurs d'envoi, galerie avec aperçu/téléchargement et suppression.
 
-## Architecture & Liaison entre les deux TPs
+## Accès local
 
-1. **Autonomie complète** : `tp1-crud/` et `tp2-captcha/` fonctionnent chacun indépendamment pour l'évaluation.
-2. **Synergie professionnelle** :
-   - **TP 01 → TP 02 (« Bouclier TP 02 »)** : activable en un clic dans la barre d'actions du TP 01 pour imposer une vérification `CaptchaEngine` avant l'insertion en base.
-   - **TP 02 → MySQL (`TicketStorage`)** : archive automatiquement les tickets validés dans la table `aegis_tickets` lorsque MySQL est disponible (repli transparent en session pure sinon).
-
----
-
-## Structure du projet
-
-```text
-tp-php-mysql/
-├── index.php                       # Tableau de bord & diagnostic PHP / PDO / MySQL
-├── shared/suite.css                # Design system unifié NexusOps (Sidebar + composants)
-├── Dockerfile                      # Image PHP 8.3 Apache + pdo_mysql
-├── docker-compose.yml              # Stack PHP 8.3 + MySQL 8.0
-├── tp1-crud/                       # TP 01 — Gestion du Parc Informatique
-│   ├── src/AssetRepository.php     # Repository PDO (SELECT, INSERT, UPDATE, DELETE, pagination, export)
-│   ├── config/database.php         # Connexion PDO sécurisée + auto-création de `actifs_it`
-│   ├── database.sql                # Script SQL complet + jeu d'essai entreprise
-│   ├── includes/helpers.php        # En-têtes HTTP, CSRF, XSS, validation, anti-CSV-injection
-│   ├── actions/process.php         # Contrôleur CRUD + Export CSV + Toggle Bouclier TP 02
-│   ├── assets/js/app.js
-│   └── index.php
-└── tp2-captcha/                    # TP 02 — Portail Support & Vérification CAPTCHA
-    ├── includes/CaptchaEngine.php  # Génération random_int, $_SESSION, SVG vectoriel bruité
-    ├── includes/TicketStorage.php  # Persistance MySQL optionnelle (`aegis_tickets`)
-    ├── includes/helpers.php        # En-têtes HTTP, CSRF, XSS, rate-limit (15 s / 5 échecs), audit
-    ├── captcha.php                 # Endpoint SVG sans cache + API JSON de rafraîchissement
-    ├── assets/js/app.js
-    └── index.php
-```
-
----
-
-## Lancement rapide (Docker)
-
-```powershell
-cd C:\Users\sanaa\.gemini\antigravity\scratch\tp-php-mysql
-docker compose up -d --build
-```
-
-Puis ouvrez `http://localhost:8090` (faites `Ctrl + F5` si vous aviez déjà ouvert une version précédente en cache).
-"# tp-php-mysql-EL-WAHIDI-Rkia" 
+Ouvrez `http://localhost:8090` (rechargez avec `Ctrl + F5` si besoin).

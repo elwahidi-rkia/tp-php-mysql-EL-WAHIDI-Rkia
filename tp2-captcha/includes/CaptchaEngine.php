@@ -1,27 +1,16 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Moteur CAPTCHA Aegis Gate (TP 02)
- * - Génération aléatoire cryptographique (random_int)
- * - Deux modes : Code alphanumérique (sensible à la casse) & Calcul arithmétique
- * - Stockage sécurisé en $_SESSION avec expiration (TTL) et jeton anti-rejeu
- * - Rendu SVG vectoriel bruité généré côté serveur (sans dépendance GD requise)
- */
 final class CaptchaEngine
 {
     public const MODE_ALNUM = 'alnum';
     public const MODE_MATH  = 'math';
-    public const TTL_SECONDS = 300; // 5 minutes
+    public const TTL_SECONDS = 300; 
 
     private const SESSION_KEY = 'aegis_captcha';
     private const ALNUM_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
 
-    /**
-     * Génère un nouveau défi CAPTCHA et le stocke dans $_SESSION.
-     *
-     * @return array{mode: string, display: string, answer: string, created_at: int, token: string}
-     */
+    
     public static function generate(string $mode = self::MODE_ALNUM): array
     {
         $mode = self::normalizeMode($mode);
@@ -46,9 +35,7 @@ final class CaptchaEngine
         return $challenge;
     }
 
-    /**
-     * Retourne le défi actif en session ou en génère un nouveau s'il est absent/expiré.
-     */
+    
     public static function getOrCreate(?string $requestedMode = null): array
     {
         $current = $_SESSION[self::SESSION_KEY] ?? null;
@@ -62,12 +49,7 @@ final class CaptchaEngine
         return self::generate($requestedMode ?? ($current['mode'] ?? self::MODE_ALNUM));
     }
 
-    /**
-     * Vérifie strictement la réponse utilisateur avant tout traitement du formulaire.
-     * En cas d'échec ou d'expiration, régénère immédiatement un nouveau défi en session.
-     *
-     * @return array{ok: bool, reason: string, mode: string}
-     */
+    
     public static function verify(string $userInput): array
     {
         $current = $_SESSION[self::SESSION_KEY] ?? null;
@@ -95,7 +77,7 @@ final class CaptchaEngine
         $trimmedInput = trim($userInput);
         $expected     = (string) $current['answer'];
 
-        // Comparaison stricte en temps constant (sensible à la casse pour alnum, valeur exacte pour math)
+        
         if ($trimmedInput === '' || !hash_equals($expected, $trimmedInput)) {
             self::generate($mode);
             $detail = $mode === self::MODE_ALNUM
@@ -109,7 +91,7 @@ final class CaptchaEngine
             ];
         }
 
-        // Succès : invalidation immédiate pour bloquer toute réutilisation (anti-replay)
+        
         unset($_SESSION[self::SESSION_KEY]);
 
         return [
@@ -139,9 +121,7 @@ final class CaptchaEngine
         return max(0, self::TTL_SECONDS - (time() - (int) ($current['created_at'] ?? 0)));
     }
 
-    /**
-     * Génère un code alphanumérique aléatoire sans caractères ambigus (0/O, 1/I/l).
-     */
+    
     private static function buildAlphanumericCode(int $length): string
     {
         $chars = self::ALNUM_CHARS;
@@ -155,11 +135,7 @@ final class CaptchaEngine
         return $code;
     }
 
-    /**
-     * Génère un calcul arithmétique aléatoire à résultat entier positif.
-     *
-     * @return array{0: string, 1: string}
-     */
+    
     private static function buildArithmeticChallenge(): array
     {
         $operators = ['+', '-', '×'];
@@ -182,9 +158,7 @@ final class CaptchaEngine
         return [sprintf('%d %s %d = ?', $a, $op, $b), (string) $result];
     }
 
-    /**
-     * Construit le document SVG dynamique bruité du défi actif.
-     */
+    
     public static function renderSvg(array $challenge): string
     {
         $text = (string) $challenge['display'];
@@ -217,7 +191,7 @@ final class CaptchaEngine
         $svgParts[] = sprintf('<rect width="%d" height="%d" rx="12" fill="url(#bgGrad)"/>', $width, $height);
         $svgParts[] = sprintf('<rect width="%d" height="%d" rx="12" fill="url(#grid)"/>', $width, $height);
 
-        // Cercles lumineux subtils en arrière-plan
+        
         for ($i = 0; $i < 3; $i++) {
             $cx = random_int(30, $width - 30);
             $cy = random_int(18, $height - 18);
@@ -226,7 +200,7 @@ final class CaptchaEngine
             $svgParts[] = sprintf('<circle cx="%d" cy="%d" r="%d" fill="%s" opacity="0.06"/>', $cx, $cy, $r, $col);
         }
 
-        // Courbes de Bézier de brouillage
+        
         for ($i = 0; $i < 5; $i++) {
             $x1 = random_int(0, 40);
             $y1 = random_int(10, $height - 10);
@@ -244,7 +218,7 @@ final class CaptchaEngine
             );
         }
 
-        // Caractères du défi avec rotation, décalage vertical et taille variables
+        
         $chars = preg_split('//u', $text, -1, PREG_SPLIT_NO_EMPTY) ?: [];
         $count = count($chars);
         $marginX = $mode === self::MODE_MATH ? 22 : 34;
@@ -275,7 +249,7 @@ final class CaptchaEngine
             );
         }
 
-        // Points parasites au premier plan
+        
         for ($i = 0; $i < 38; $i++) {
             $px = random_int(6, $width - 6);
             $py = random_int(6, $height - 6);
@@ -284,7 +258,7 @@ final class CaptchaEngine
             $svgParts[] = sprintf('<circle cx="%d" cy="%d" r="%d" fill="%s" opacity="0.35"/>', $px, $py, $pr, $col);
         }
 
-        // Ligne transversale fine de brouillage
+        
         $ly1 = random_int(25, $height - 25);
         $ly2 = random_int(25, $height - 25);
         $svgParts[] = sprintf(

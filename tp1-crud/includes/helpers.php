@@ -1,10 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Utilitaires de sécurité, validation, CSRF, export CSV et session pour TP 01 — NexusOps Assets.
- */
-
 if (session_status() === PHP_SESSION_NONE) {
     session_start([
         'cookie_httponly' => true,
@@ -104,11 +100,6 @@ function consumeFlash(): ?array
     return $flash;
 }
 
-/**
- * Valide et nettoie les données d'un actif IT soumises par formulaire.
- *
- * @return array{data: array<string, mixed>, errors: array<string, string>}
- */
 function validateAssetPayload(array $input): array
 {
     $errors = [];
